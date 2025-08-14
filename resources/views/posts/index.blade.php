@@ -3,3 +3,4 @@
 @section('content')
     <livewire:posts.post-feed />
 @endsection
+

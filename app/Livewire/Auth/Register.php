@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire\Auth;
+namespace App\Livewire\Auth;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -17,25 +17,23 @@ class Register extends Component
     public string $password_confirmation = '';
 
     public function register()
-    {
-        $this->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|confirmed|min:8',
-        ]);
+{
+    $this->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|confirmed|min:8',
+    ]);
 
-        $user = User::create([
-            'name' => $this->name,
-            'email' => $this->email,
-            'password' => Hash::make($this->password),
-        ]);
+    $user = User::create([
+        'name' => $this->name,
+        'email' => $this->email,
+        'password' => Hash::make($this->password),
+    ]);
 
-        Auth::login($user);
+    Auth::login($user);
 
-        // Use Livewire's redirect method
-        return $this->redirect(route('posts.index'), navigate: true);
-    }
-
+    return $this->redirect('posts.index');
+}
     public function render()
     {
         return view('livewire.auth.register');
