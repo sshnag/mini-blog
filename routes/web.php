@@ -21,7 +21,6 @@ use App\Livewire\Admin\CommentsManagement;
         return redirect('/');
     })->name('logout');
     Route::middleware(['auth'])->group(function () {
-        Route::get('/posts', PostFeed::class)->name('posts.index');
         Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
                 Route::get('/posts/list', [PostController::class, 'postslist'])->name('posts.list');
 

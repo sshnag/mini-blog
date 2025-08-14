@@ -9,7 +9,6 @@ use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 
-#[Layout('layouts.app')]
 class PostFeed extends Component
 {
     public $uploadProgress = 0;

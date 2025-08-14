@@ -16,6 +16,9 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        @livewireStyles
+
     </head>
     <body class="h-full bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
         <div class="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8">
