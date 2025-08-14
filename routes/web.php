@@ -31,8 +31,6 @@ Route::get('/profile/{user}', [ProfileController::class, 'index'])->name('profil
     });
 
 
-    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-    Route::get('/posts/{slug}', [PostController::class, 'show'])->name('posts.show');
 
     // Admin routes
     Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

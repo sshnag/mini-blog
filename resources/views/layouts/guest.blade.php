@@ -43,5 +43,7 @@
                 &copy; {{ date('Y') }} MiniBlog. All rights reserved.
             </div>
         </div>
+                @livewireScripts
+
     </body>
 </html>

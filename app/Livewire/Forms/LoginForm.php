@@ -30,14 +30,11 @@ class LoginForm extends Form
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt(
-            $this->only(['email', 'password']),
-            $this->remember
-        )) {
+        if (! Auth::attempt($this->only(['email', 'password']), $this->remember)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'form.email' => trans('auth.failed'), // Matches error key in Blade
+                'form.email' => trans('auth.failed'),
             ]);
         }
 
@@ -70,8 +67,6 @@ class LoginForm extends Form
      */
     protected function throttleKey(): string
     {
-        return Str::transliterate(
-            Str::lower($this->email) . '|' . request()->ip()
-        );
+        return Str::transliterate(Str::lower($this->email).'|'.request()->ip());
     }
 }
